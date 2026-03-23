@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+
+type: pipeline
+experiment_name: portfolio_XXXXX
+
+jobs:
+
+  data_prep_job:
+    type: command
+    code: .
+    command: python data_prep.py
+
+  train_job:
+    type: command
+    code: .
+    command: python train_pipeline.py
+    depends_on: [data_prep_job]
+
+  evaluate_job:
+    type: command
+    code: .
+    command: python evaluate.py
+    depends_on: [train_job]
